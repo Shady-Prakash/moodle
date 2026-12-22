@@ -41,7 +41,10 @@ function adodb_getmem()
 		$output = array();
 
 		exec('tasklist /FI "PID eq ' . $pid. '" /FO LIST', $output);
-		return substr($output[5], strpos($output[5], ':') + 1);
+		if (isset($output[5]) && strpos($output[5], ':') !== false) {
+            return substr($output[5], strpos($output[5], ':') + 1);
+        }
+        return 0;
 	}
 
 	/* Hopefully UNIX */
