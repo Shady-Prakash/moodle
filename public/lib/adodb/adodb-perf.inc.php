@@ -39,9 +39,11 @@ function adodb_getmem()
 
 	if ( strncmp(strtoupper(PHP_OS),'WIN',3)==0) {
 		$output = array();
-
-		exec('tasklist /FI "PID eq ' . $pid. '" /FO LIST', $output);
-		return substr($output[5], strpos($output[5], ':') + 1);
+		exec('tasklist /FI "PID eq ' . $pid . '" /FO LIST', $output);
+		if (isset($output[5]) && strpos($output[5], ':') !== false) {
+			return (int) trim(substr($output[5], strpos($output[5], ':') + 1));
+		}
+		return 0;
 	}
 
 	/* Hopefully UNIX */
